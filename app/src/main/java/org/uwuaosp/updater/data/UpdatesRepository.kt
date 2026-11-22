@@ -8,6 +8,8 @@ package org.uwuaosp.updater.data
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
 import org.uwuaosp.updater.data.source.local.UpdatesLocalDataSource
@@ -26,6 +28,9 @@ class UpdatesRepository(
     private val networkDataSource: UpdatesNetworkDataSource,
     private val localDataSource: UpdatesLocalDataSource,
 ) {
+    private val _officialRelease = MutableStateFlow<OfficialRelease?>(null)
+    val officialRelease = _officialRelease.asStateFlow()
+
     fun observeLocalUpdates(): Flow<List<Update>> = localDataSource.observeUpdates()
 
     /**
@@ -39,6 +44,18 @@ class UpdatesRepository(
      */
     suspend fun fetchUpdates(): Long? {
         if (!networkMonitor.currentNetworkState.isOnline) return null
+
+        if (DeviceInfoUtils.updaterUri.isBlank()) {
+            // Version information only: never merge website releases into the OTA database.
+            _officialRelease.value = withContext(Dispatchers.IO) {
+                OfficialRelease.compare(
+                    networkDataSource.fetchOfficialVersion(),
+                    DeviceInfoUtils.buildVersion,
+                )
+            }
+            return System.currentTimeMillis()
+        }
+        _officialRelease.value = null
 
         val localUpdates = withContext(Dispatchers.IO) {
             localDataSource.getUpdates()

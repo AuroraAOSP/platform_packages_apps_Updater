@@ -132,4 +132,38 @@
     <string name="local_update_import_success_message">构建日期：<xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\n点击已导入的更新以查看可用操作。</string>
     <string name="local_update_import_failure">导入本地更新失败</string>
     <string name="local_update_name">本地更新</string>
+    <!-- Status card -->
+    <string name="status_not_checked_title">检查系统更新</string>
+    <string name="status_website_newer_title">有新的 uwuAOSP 版本</string>
+    <string name="status_website_newer_summary">uwuAOSP %1$s 已发布，请联系您的设备维护者获取更新。</string>
+    <string name="status_website_older_title">您的版本领先于最新发布版本</string>
+    <string name="status_website_older_summary">官网最新版本：uwuAOSP %1$s</string>
+    <string name="status_current_title">您的设备已是最新版本</string>
+    <string name="status_available_title">有可用的系统更新</string>
+    <string name="status_check_error_title">暂时无法检查更新</string>
+    <string name="status_connection_error">无法连接服务器</string>
+    <string name="status_ready_title">更新已准备就绪</string>
+    <string name="status_installing_title">正在安装更新</string>
+    <string name="status_reboot_title">重启以完成更新</string>
+    <string name="status_package_error_title">更新包不可用</string>
+    <string name="status_package_error_summary">请重新下载更新包</string>
+    <string name="status_blocked_title">无法安装此更新</string>
+    <string name="status_check_action">检查更新</string>
+    <string name="status_retry_action">重试</string>
+    <string name="status_download_action">下载更新</string>
+    <string name="status_pause_download_action">暂停下载</string>
+    <string name="status_resume_download_action">继续下载</string>
+    <string name="status_install_action">安装更新</string>
+    <string name="status_installing_action">正在安装</string>
+    <string name="status_pause_install_action">暂停安装</string>
+    <string name="status_resume_install_action">继续安装</string>
+    <string name="status_cancel_download_action">取消下载</string>
+    <string name="status_cancel_install_action">取消安装</string>
+    <string name="status_downloading_title">正在下载更新</string>
+    <string name="status_download_speed">%1$s · %2$s/秒</string>
+    <string name="status_more_actions">更多更新操作</string>
+    <!-- Device information: accessibility labels, not visible row titles. -->
+    <string name="device_info_name">设备</string>
+    <string name="device_info_version">系统版本</string>
+    <string name="device_info_maintainer">维护者</string>
 </resources>

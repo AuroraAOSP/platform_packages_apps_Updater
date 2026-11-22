@@ -5,6 +5,7 @@
 package org.uwuaosp.updater.data.source.network
 
 import android.content.Context
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -16,9 +17,7 @@ import java.util.concurrent.TimeUnit
 class UpdatesNetworkDataSource(private val context: Context) {
     private val serverUrl: String
         get() {
-            val base = DeviceInfoUtils.updaterUri.trim().ifEmpty {
-                context.getString(R.string.updater_server_url)
-            }
+            val base = DeviceInfoUtils.updaterUri.trim()
             require(base.startsWith("https://")) {
                 "Update server URL must use HTTPS: $base"
             }
@@ -32,6 +31,22 @@ class UpdatesNetworkDataSource(private val context: Context) {
         .callTimeout(10, TimeUnit.SECONDS)
         .followRedirects(false)
         .build()
+
+    @Serializable
+    private data class ReleaseResponse(val version: String)
+
+    fun fetchOfficialVersion(): String {
+        val request = Request.Builder()
+            .url(context.getString(R.string.official_release_url))
+            .build()
+        val body = client.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) {
+                throw IOException("Unexpected HTTP status: ${response.code}")
+            }
+            response.body?.string() ?: throw IOException("Empty response body")
+        }
+        return Json { ignoreUnknownKeys = true }.decodeFromString<ReleaseResponse>(body).version
+    }
 
     fun fetchUpdates(): List<NetworkUpdate> {
         val request = Request.Builder()

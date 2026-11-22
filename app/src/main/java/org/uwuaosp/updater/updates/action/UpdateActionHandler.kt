@@ -24,7 +24,6 @@ import org.uwuaosp.updater.misc.Utils
 import org.uwuaosp.updater.util.BatteryMonitor.BatteryState
 import org.uwuaosp.updater.util.InstallUtils
 import org.uwuaosp.updater.util.StringUtil
-import java.time.format.FormatStyle
 
 class UpdateActionHandler(
     private val activity: Activity,
@@ -58,11 +57,7 @@ class UpdateActionHandler(
                 }
             }
 
-            UpdateActionType.CANCEL_DOWNLOAD -> showConfirmDialog(
-                title = activity.getString(R.string.confirm_cancel_dialog_title),
-                message = activity.getString(R.string.confirm_cancel_dialog_message),
-                onConfirm = { updaterController.cancelDownload(downloadId) },
-            )
+            UpdateActionType.CANCEL_DOWNLOAD -> updaterController.cancelDownload(downloadId)
 
             UpdateActionType.START_INSTALL -> {
                 if (!InstallUtils.canInstall(update)) {
@@ -99,15 +94,15 @@ class UpdateActionHandler(
                     return
                 }
 
-                val confirmInstall = { showInstallConfirmation(update) }
+                val install = { Utils.triggerUpdate(activity, update.downloadId) }
                 if (InstallUtils.canStreamUpdate(
                         update,
                         userPreferencesRepository.getStreamUpdatesBlocking(),
                     )
                 ) {
-                    runDownloadWithMeteredWarning(confirmInstall)
+                    runDownloadWithMeteredWarning(install)
                 } else {
-                    confirmInstall()
+                    install()
                 }
             }
 
@@ -119,11 +114,7 @@ class UpdateActionHandler(
                 UpdaterService.ACTION_INSTALL_RESUME
             )
 
-            UpdateActionType.CANCEL_INSTALL -> showConfirmDialog(
-                title = activity.getString(R.string.cancel_installation_dialog_title),
-                message = activity.getString(R.string.cancel_installation_dialog_message),
-                onConfirm = { startInstallService(UpdaterService.ACTION_INSTALL_STOP) },
-            )
+            UpdateActionType.CANCEL_INSTALL -> startInstallService(UpdaterService.ACTION_INSTALL_STOP)
 
             UpdateActionType.SHOW_INFO -> {
                 val reason = InstallUtils.getBlockedReason(update)
@@ -235,38 +226,6 @@ class UpdateActionHandler(
             title = activity.getString(R.string.update_over_metered_network_title),
             message = activity.getString(R.string.update_over_metered_network_message),
             onConfirm = downloadAction,
-        )
-    }
-
-    private fun showInstallConfirmation(update: Update) {
-        val messageRes = if (DeviceInfoUtils.isABDevice) {
-            R.string.apply_update_dialog_message_ab
-        } else {
-            R.string.apply_update_dialog_message
-        }
-        val buildDate = StringUtil.getDateLocalizedUTC(
-            activity,
-            FormatStyle.MEDIUM,
-            update.timestamp,
-        )
-        val buildInfoText = activity.getString(
-            R.string.list_build_version_date,
-            update.version,
-            buildDate,
-        )
-        showDialog(
-            AlertDialogState(
-                title = activity.getString(R.string.apply_update_dialog_title),
-                text = AnnotatedString(
-                    activity.getString(
-                        messageRes,
-                        buildInfoText,
-                        activity.getString(android.R.string.ok),
-                    )
-                ),
-                onConfirm = { Utils.triggerUpdate(activity, update.downloadId) },
-                showDismiss = true,
-            )
         )
     }
 

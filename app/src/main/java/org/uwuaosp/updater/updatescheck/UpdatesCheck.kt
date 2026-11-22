@@ -40,6 +40,7 @@ import com.android.settingslib.spa.framework.theme.SettingsDimension
 import com.android.settingslib.spa.widget.ui.SettingsBody
 import kotlinx.coroutines.delay
 import org.uwuaosp.updater.R
+import org.uwuaosp.updater.data.OfficialRelease
 import org.uwuaosp.updater.ui.Lottie
 import java.util.Date
 
@@ -59,6 +60,7 @@ data class UpdatesCheckModel(
     val state: UpdatesCheckState,
     val lastCheckedTimestamp: Long,
     val canCheckForUpdates: Boolean,
+    val officialRelease: OfficialRelease? = null,
 )
 
 class UpdatesCheckUiState internal constructor(

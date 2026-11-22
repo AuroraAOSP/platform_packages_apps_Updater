@@ -5,8 +5,10 @@
 
 package org.uwuaosp.updater.deviceinfo
 
+import android.content.Context
 import android.os.Build
 import android.os.SystemProperties
+import android.provider.Settings
 import com.android.settingslib.DeviceInfoUtils as SettingsLibDeviceInfoUtils
 
 object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
@@ -14,13 +16,13 @@ object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
     private const val PROP_AB_DEVICE = "ro.build.ab_update"
     private const val PROP_ALLOW_MAJOR_UPGRADES = "lineage.updater.allow_major_upgrades"
     private const val PROP_BUILD_DATE = "ro.build.date.utc"
-    private const val PROP_BUILD_VERSION = "ro.lineage.build.version"
+    private const val PROP_BUILD_VERSION = "ro.uwu.release"
     private const val PROP_BUILD_VERSION_INCREMENTAL = "ro.build.version.incremental"
-    private const val PROP_DEVICE = "ro.lineage.device"
-    private const val PROP_NEXT_DEVICE = "ro.updater.next_device"
+    private const val PROP_DEVICE = "ro.uwu.device"
+    private const val PROP_MAINTAINER = "ro.uwu.maintainer"
     private const val PROP_RELEASE_TYPE = "ro.lineage.releasetype"
     private const val PROP_UPDATER_ALLOW_DOWNGRADING = "lineage.updater.allow_downgrading"
-    private const val PROP_UPDATER_URI = "lineage.updater.uri"
+    private const val PROP_UPDATER_URI = "ro.uwu.updater.uri"
     private const val PROP_UPDATE_RECOVERY = "persist.vendor.recovery_update"
 
     // Read-only
@@ -40,7 +42,13 @@ object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
     val buildVersionIncremental: String = SystemProperties.get(PROP_BUILD_VERSION_INCREMENTAL, "")
 
     @JvmStatic
-    val device: String = SystemProperties.get(PROP_NEXT_DEVICE, SystemProperties.get(PROP_DEVICE))
+    val device: String = SystemProperties.get(PROP_DEVICE)
+
+    fun deviceName(context: Context): String =
+        Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME)
+            .orEmpty().trim().ifEmpty { Build.MODEL.trim() }
+
+    val maintainer: String = SystemProperties.get(PROP_MAINTAINER).trim()
 
     @JvmStatic
     val isABDevice: Boolean = SystemProperties.getBoolean(PROP_AB_DEVICE, false)

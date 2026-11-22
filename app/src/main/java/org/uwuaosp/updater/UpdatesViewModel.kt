@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.uwuaosp.updater.data.Update
+import org.uwuaosp.updater.data.OfficialRelease
 import org.uwuaosp.updater.updatescheck.UpdatesCheckModel
 import org.uwuaosp.updater.updatescheck.UpdatesCheckState
 
@@ -34,6 +35,7 @@ class UpdatesViewModel(
         val isOnline: Boolean = true,
         val lastCheckedTimestamp: Long = 0L,
         val hasUpdateCheckFailed: Boolean = false,
+        val officialRelease: OfficialRelease? = null,
     ) {
         val updatesCheckModel = UpdatesCheckModel(
             state = when {
@@ -44,6 +46,7 @@ class UpdatesViewModel(
             },
             lastCheckedTimestamp = lastCheckedTimestamp,
             canCheckForUpdates = isOnline && !isCheckingForUpdates,
+            officialRelease = officialRelease,
         )
     }
 
@@ -57,6 +60,11 @@ class UpdatesViewModel(
     private val networkMonitor = updaterApplication.networkMonitor
 
     init {
+        viewModelScope.launch {
+            repository.officialRelease.collect { release ->
+                _uiState.update { it.copy(officialRelease = release) }
+            }
+        }
         viewModelScope.launch {
             appStateRepository.lastCheckedTimestampFlow.collect { ts ->
                 _uiState.update { it.copy(lastCheckedTimestamp = ts) }

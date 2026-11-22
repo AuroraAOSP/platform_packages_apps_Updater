@@ -24,7 +24,7 @@
           {type} - Build type
           {incr} - Incremental version
     -->
-    <string name="updater_server_url" translatable="false">https://download.lineageos.org/api/v2/devices/{device}/builds</string>
+    <string name="official_release_url" translatable="false">https://api.uwuaosp.uwuniverse.org/v1/releases/latest</string>
 
     <string name="verification_failed_notification">Verification failed</string>
     <string name="verifying_download_notification">Verifying update</string>
@@ -191,4 +191,39 @@
     <string name="local_update_import_success_message">Build date: <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nTap the imported update to view available actions.</string>
     <string name="local_update_import_failure">Failed to import local update</string>
     <string name="local_update_name">Local update</string>
+    <!-- Status card -->
+    <string name="status_not_checked_title">Check for system updates</string>
+    <string name="status_website_newer_title">A new uwuAOSP version is available</string>
+    <string name="status_website_newer_summary">uwuAOSP %1$s is available. Contact your device maintainer for an update.</string>
+    <string name="status_website_older_title">Your version is ahead of the latest release</string>
+    <string name="status_website_older_summary">Latest website release: uwuAOSP %1$s</string>
+    <string name="status_current_title">Your device is up to date</string>
+    <string name="status_available_title">A system update is available</string>
+    <string name="status_check_error_title">Unable to check for updates</string>
+    <string name="status_connection_error">Unable to connect to the server</string>
+    <string name="status_ready_title">Update ready to install</string>
+    <string name="status_installing_title">Installing update</string>
+    <string name="status_reboot_title">Restart to finish updating</string>
+    <string name="status_package_error_title">Update package unavailable</string>
+    <string name="status_package_error_summary">Download the update package again</string>
+    <string name="status_blocked_title">Unable to install this update</string>
+    <string name="status_version" translatable="false">uwuAOSP %1$s</string>
+    <string name="status_check_action">Check for updates</string>
+    <string name="status_retry_action">Retry</string>
+    <string name="status_download_action">Download update</string>
+    <string name="status_pause_download_action">Pause download</string>
+    <string name="status_resume_download_action">Resume download</string>
+    <string name="status_install_action">Install update</string>
+    <string name="status_installing_action">Installing</string>
+    <string name="status_pause_install_action">Pause installation</string>
+    <string name="status_resume_install_action">Resume installation</string>
+    <string name="status_cancel_download_action">Cancel download</string>
+    <string name="status_cancel_install_action">Cancel installation</string>
+    <string name="status_downloading_title">Downloading update</string>
+    <string name="status_download_speed">%1$s · %2$s/s</string>
+    <string name="status_more_actions">More update actions</string>
+    <!-- Device information: accessibility labels, not visible row titles. -->
+    <string name="device_info_name">Device</string>
+    <string name="device_info_version">System version</string>
+    <string name="device_info_maintainer">Maintainer</string>
 </resources>
