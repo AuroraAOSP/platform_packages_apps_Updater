@@ -40,14 +40,12 @@ class UpdateActionHandler(
     fun perform(action: UpdateAction, update: Update) {
         val downloadId = update.downloadId
         when (action.type) {
-            UpdateActionType.START_DOWNLOAD -> runWithActiveDownloadWarning(update) {
-                runDownloadWithMeteredWarning {
-                    updaterController.startDownload(downloadId)
-                }
+            UpdateActionType.START_DOWNLOAD -> runDownloadWithMeteredWarning {
+                updaterController.startDownload(downloadId)
             }
 
             UpdateActionType.PAUSE_DOWNLOAD -> updaterController.pauseDownload(downloadId)
-            UpdateActionType.RESUME_DOWNLOAD -> runWithActiveDownloadWarning(update) {
+            UpdateActionType.RESUME_DOWNLOAD -> {
                 if (updaterController.isFullyDownloaded(update)) {
                     updaterController.resumeDownload(downloadId)
                 } else {
@@ -198,21 +196,6 @@ class UpdateActionHandler(
             UpdateActionType.REBOOT ->
                 activity.getSystemService(PowerManager::class.java).reboot(null)
         }
-    }
-
-    private fun runWithActiveDownloadWarning(update: Update, downloadAction: () -> Unit) {
-        if (!updaterController.hasActiveDownloads() ||
-            updaterController.isDownloading(update.downloadId)
-        ) {
-            downloadAction()
-            return
-        }
-
-        showConfirmDialog(
-            title = activity.getString(R.string.download_switch_confirm_title),
-            message = activity.getString(R.string.download_switch_confirm_message),
-            onConfirm = downloadAction,
-        )
     }
 
     private fun runDownloadWithMeteredWarning(downloadAction: () -> Unit) {
