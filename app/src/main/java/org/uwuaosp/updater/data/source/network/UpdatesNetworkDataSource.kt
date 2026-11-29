@@ -15,9 +15,15 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 class UpdatesNetworkDataSource(private val context: Context) {
+    private val updateSource: String
+        get() = context.getString(R.string.updater_server_url).trim()
+            .ifEmpty { DeviceInfoUtils.updaterUri.trim() }
+
+    fun hasConfiguredUpdateSource(): Boolean = updateSource.isNotEmpty()
+
     private val serverUrl: String
         get() {
-            val base = DeviceInfoUtils.updaterUri.trim()
+            val base = updateSource
             require(base.startsWith("https://")) {
                 "Update server URL must use HTTPS: $base"
             }

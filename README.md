@@ -10,9 +10,14 @@ Simple application to download and apply OTA packages.
 
 Server requirements
 -------------------
-The app sends `GET` requests to the URL defined by the `updater_server_url`
-resource (or the `lineage.updater.uri` system property) and expects as response
-a JSON with the following structure:
+Set the `updater_server_url` resource in a product overlay to configure a device
+OTA source. If the resource is blank, the app uses `ro.uwu.updater.uri` instead.
+The HTTPS URL supports `{device}`, `{type}`, and `{incr}` for the device codename,
+lowercase release type, and incremental build version. If neither source is
+configured, the app checks only the official uwuAOSP version and does not offer
+OTA packages. A configured source that fails does not fall back to that check.
+
+The app sends a `GET` request to the device OTA source and expects this JSON:
 ```json
 [
   {
@@ -35,16 +40,19 @@ a JSON with the following structure:
 
 ```
 
-The `datetime` attribute is the build date expressed as UNIX timestamp.  
-The `files[0].filename` attribute is the name of the file to be downloaded.  
-The `files[0].os_patch_level` optional attribute is the security patch level of the OTA update.  
-The `files[0].os_sdk_level` optional attribute is the SDK level of the OTA update.  
-The `files[0].ota_property_files` optional attribute is the `ota-property-files` value from `META-INF/com/android/metadata` of the OTA update.  
-The `files[0].sha256` attribute is a sha256 of the OTA update.  
-The `files[0].size` attribute is the size of the update expressed in bytes.  
-The `files[0].url` attribute is the URL of the file to be downloaded.  
-The `type` attribute is the string to be compared with the `ro.lineage.releasetype` property.  
-The `version` attribute is the string to be compared with the `ro.lineage.build.version` property.  
+- `datetime`: build date as a UNIX timestamp.
+- `files[0].filename`: filename of the OTA package.
+- `files[0].os_patch_level`: optional security patch level.
+- `files[0].os_sdk_level`: SDK level of the OTA update. Without it, the app filters
+  out the update as targeting an older Android version.
+- `files[0].ota_property_files`: optional `ota-property-files` value from
+  `META-INF/com/android/metadata` in the package.
+- `files[0].sha256`: SHA-256 hash of the package.
+- `files[0].size`: package size in bytes.
+- `files[0].url`: download URL.
+- `type`: release type. It must match `ro.uwu.releasetype` (or
+  `ro.lineage.releasetype` if unset), ignoring case.
+- `version`: uwuAOSP version of the OTA update.
 
 Additional attributes are ignored.
 

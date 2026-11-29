@@ -45,7 +45,7 @@ class UpdatesRepository(
     suspend fun fetchUpdates(): Long? {
         if (!networkMonitor.currentNetworkState.isOnline) return null
 
-        if (DeviceInfoUtils.updaterUri.isBlank()) {
+        if (!networkDataSource.hasConfiguredUpdateSource()) {
             // Version information only: never merge website releases into the OTA database.
             _officialRelease.value = withContext(Dispatchers.IO) {
                 OfficialRelease.compare(
