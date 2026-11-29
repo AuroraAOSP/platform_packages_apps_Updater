@@ -20,7 +20,8 @@ object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
     private const val PROP_BUILD_VERSION_INCREMENTAL = "ro.build.version.incremental"
     private const val PROP_DEVICE = "ro.uwu.device"
     private const val PROP_MAINTAINER = "ro.uwu.maintainer"
-    private const val PROP_RELEASE_TYPE = "ro.lineage.releasetype"
+    private const val PROP_RELEASE_TYPE = "ro.uwu.releasetype"
+    private const val PROP_LEGACY_RELEASE_TYPE = "ro.lineage.releasetype"
     private const val PROP_UPDATER_ALLOW_DOWNGRADING = "lineage.updater.allow_downgrading"
     private const val PROP_UPDATER_URI = "ro.uwu.updater.uri"
     private const val PROP_UPDATE_RECOVERY = "persist.vendor.recovery_update"
@@ -54,7 +55,8 @@ object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
     val isABDevice: Boolean = SystemProperties.getBoolean(PROP_AB_DEVICE, false)
 
     @JvmStatic
-    val releaseType: String = SystemProperties.get(PROP_RELEASE_TYPE)
+    val releaseType: String = SystemProperties.get(PROP_RELEASE_TYPE).trim()
+        .ifEmpty { SystemProperties.get(PROP_LEGACY_RELEASE_TYPE).trim() }
 
     // Mutable at runtime
     @JvmStatic
