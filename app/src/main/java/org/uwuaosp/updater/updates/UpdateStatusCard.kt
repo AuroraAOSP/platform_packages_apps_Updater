@@ -14,6 +14,7 @@ import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -261,6 +262,7 @@ internal fun UpdateStatusCard(
     val baseColors = StatusCardDefaults.colors(level)
     // Use the stash's original SettingsLib tokens, independent of progress visibility.
     val colors = baseColors.copy(
+        loadingIndicator = MaterialTheme.colorScheme.primary,
         container = colorResource(ThemeR.color.settingslib_materialColorSurfaceBright),
         title = colorResource(ThemeR.color.settingslib_text_color_primary),
         summary = colorResource(ThemeR.color.settingslib_text_color_secondary),
