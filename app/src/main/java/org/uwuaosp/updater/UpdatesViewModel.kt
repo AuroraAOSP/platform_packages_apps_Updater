@@ -19,12 +19,17 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.receiveAsFlow
 import org.uwuaosp.updater.data.Update
 import org.uwuaosp.updater.data.OfficialRelease
 import org.uwuaosp.updater.updatescheck.UpdatesCheckModel
 import org.uwuaosp.updater.updatescheck.UpdatesCheckState
+import org.uwuaosp.updater.util.StringUtil
 
 private const val TAG = "UpdatesViewModel"
+
+enum class LocalImportState { IDLE, IMPORTING, FAILED }
 
 class UpdatesViewModel(
     application: Application,
@@ -36,6 +41,7 @@ class UpdatesViewModel(
         val lastCheckedTimestamp: Long = 0L,
         val hasUpdateCheckFailed: Boolean = false,
         val officialRelease: OfficialRelease? = null,
+        val localImportState: LocalImportState = LocalImportState.IDLE,
     ) {
         val hasLocalUpdate = updates.any { it.downloadId == Update.LOCAL_ID }
         val updatesCheckModel = UpdatesCheckModel(
@@ -55,6 +61,8 @@ class UpdatesViewModel(
     private val _uiState = MutableStateFlow(UiState())
     val uiState: StateFlow<UiState> = _uiState.asStateFlow()
     val uiStateLive: LiveData<UiState> = _uiState.asLiveData()
+    private val snackbarChannel = Channel<String>(Channel.BUFFERED)
+    val snackbarMessages = snackbarChannel.receiveAsFlow()
 
     private val updaterApplication = getApplication<UpdaterApplication>()
     private val repository = updaterApplication.updatesRepository
@@ -87,6 +95,26 @@ class UpdatesViewModel(
                 }
                 .filter { it.isOnline }
                 .collect { fetchUpdates() }
+        }
+    }
+
+    fun showSnackbar(message: String) {
+        snackbarChannel.trySend(message)
+    }
+
+    fun onLocalImportStarted() {
+        _uiState.update { it.copy(localImportState = LocalImportState.IMPORTING) }
+    }
+
+    fun onLocalImportCompleted(update: Update?) {
+        _uiState.update {
+            it.copy(localImportState = if (update == null) LocalImportState.FAILED else LocalImportState.IDLE)
+        }
+        if (update != null) {
+            showSnackbar(updaterApplication.getString(
+                R.string.local_update_import_success_snackbar,
+                StringUtil.formatBuildDate(updaterApplication, update.timestamp),
+            ))
         }
     }
 

@@ -185,14 +185,23 @@
     <string name="ongoing_channel_title">Ongoing downloads</string>
     <string name="update_failed_channel_title">Update failed</string>
 
+    <!-- Brand/version/date formatting only; the date is localized by the caller. -->
+    <string name="notification_build_version_date" translatable="false">%1$s - %2$s</string>
+
     <string name="local_update_import">Install local update</string>
     <string name="local_update_import_summary">Select update file to install</string>
     <string name="local_update_import_progress">Importing local update\u2026</string>
     <string name="local_update_import_success_title">Update imported</string>
+    <string name="local_update_import_success_snackbar">Update imported: %1$s</string>
     <string name="local_update_import_success_message">Build date: <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nTap the imported update to view available actions.</string>
     <string name="local_update_import_failure">Failed to import local update</string>
     <string name="local_update_name">Local update</string>
     <!-- Status card -->
+    <string name="status_importing_title">Importing update package</string>
+    <string name="status_importing_action">Importing</string>
+    <string name="status_import_failed_title">Unable to import update package</string>
+    <string name="status_import_failed_summary">The selected update package could not be imported. Please select it again or choose another package.</string>
+    <string name="status_import_retry_action">Select update package again</string>
     <string name="status_not_checked_title">Check for system updates</string>
     <string name="status_website_newer_title">A new uwuAOSP version is available</string>
     <string name="status_website_newer_summary">uwuAOSP %1$s is available. Contact your device maintainer for an update.</string>

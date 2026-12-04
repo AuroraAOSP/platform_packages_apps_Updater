@@ -129,10 +129,16 @@
     <string name="local_update_import_summary">选择要安装的更新文件</string>
     <string name="local_update_import_progress">正在导入本地更新\u2026</string>
     <string name="local_update_import_success_title">已导入更新</string>
+    <string name="local_update_import_success_snackbar">已导入更新: %1$s</string>
     <string name="local_update_import_success_message">构建日期：<xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\n点击已导入的更新以查看可用操作。</string>
     <string name="local_update_import_failure">导入本地更新失败</string>
     <string name="local_update_name">本地更新</string>
     <!-- Status card -->
+    <string name="status_importing_title">正在导入更新包</string>
+    <string name="status_importing_action">正在导入</string>
+    <string name="status_import_failed_title">更新包导入失败</string>
+    <string name="status_import_failed_summary">无法导入所选更新包，请重新选择该文件或其他更新包。</string>
+    <string name="status_import_retry_action">重新选择更新包</string>
     <string name="status_not_checked_title">检查系统更新</string>
     <string name="status_website_newer_title">有新的 uwuAOSP 版本</string>
     <string name="status_website_newer_summary">uwuAOSP %1$s 已发布，请联系您的设备维护者获取更新。</string>

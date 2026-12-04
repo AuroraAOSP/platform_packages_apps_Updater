@@ -51,8 +51,10 @@ class UpdateItemStateMapper(
                 eta = "",
             )
 
-            state.isVerifying || state.isFinalizing -> ProgressState.Indeterminate
+            state.isVerifying -> ProgressState.Indeterminate
 
+            // FINALIZING reports its own real phase progress through update_engine.
+            // Keep it determinate rather than discarding that progress during cleanup.
             state.isInstalling -> ProgressState.Determinate(
                 percent = update.installProgress.toFloat(),
                 downloadedSize = "",

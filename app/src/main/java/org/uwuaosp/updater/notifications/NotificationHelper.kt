@@ -66,7 +66,7 @@ class NotificationHelper(context: Context) {
             .setContentIntent(intent)
             .setContentTitle(appContext.getString(R.string.new_updates_found_title))
             .setContentText(appContext.getString(R.string.new_updates_found_summary))
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(R.drawable.ic_notification_update)
             .build()
         notificationManager.notify(ID_NEW_UPDATES, notification)
     }
@@ -78,7 +78,7 @@ class NotificationHelper(context: Context) {
             installTimestamp,
         )
         val buildInfo = appContext.getString(
-            R.string.list_build_version_date, DeviceInfoUtils.buildVersion, buildDate,
+            R.string.notification_build_version_date, DeviceInfoUtils.buildVersion, buildDate,
         )
         val intent = PendingIntent.getActivity(
             appContext, 0,
@@ -93,7 +93,7 @@ class NotificationHelper(context: Context) {
                 .setCategory(Notification.CATEGORY_ERROR)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setContentIntent(intent)
-                .setSmallIcon(R.drawable.ic_notification)
+                .setSmallIcon(R.drawable.ic_notification_update)
                 .setContentTitle(appContext.getString(R.string.update_failed_notification))
                 .setStyle(Notification.BigTextStyle().bigText(buildInfo))
                 .setContentText(buildInfo)

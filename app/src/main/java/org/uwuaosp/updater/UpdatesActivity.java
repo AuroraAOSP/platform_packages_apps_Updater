@@ -5,7 +5,6 @@
 package org.uwuaosp.updater;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
@@ -25,7 +24,6 @@ import androidx.lifecycle.ViewModelProvider;
 import org.uwuaosp.updater.controller.UpdaterController;
 import org.uwuaosp.updater.controller.UpdaterService;
 import org.uwuaosp.updater.data.Update;
-import org.uwuaosp.updater.util.StringUtil;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -51,7 +49,6 @@ public class UpdatesActivity extends UpdatesScaffoldActivity implements UpdateIm
             });
 
     private UpdateImporter mUpdateImporter;
-    private AlertDialog importDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -97,17 +94,6 @@ public class UpdatesActivity extends UpdatesScaffoldActivity implements UpdateIm
     }
 
     @Override
-    protected void onPause() {
-        if (importDialog != null) {
-            importDialog.dismiss();
-            importDialog = null;
-            mUpdateImporter.stopImport();
-        }
-
-        super.onPause();
-    }
-
-    @Override
     public void onStop() {
         unregisterReceiver(mBroadcastReceiver);
         if (mUpdaterService != null) {
@@ -130,48 +116,26 @@ public class UpdatesActivity extends UpdatesScaffoldActivity implements UpdateIm
 
     @Override
     public void onLocalUpdateClick() {
+        if (mViewModel.getUiState().getValue().getLocalImportState() == LocalImportState.IMPORTING
+                || (mUpdaterService != null && mUpdaterService.getUpdaterController().isBusy())) {
+            return;
+        }
         mUpdateImporter.openImportPicker();
     }
 
     @Override
     public void onImportStarted() {
-        if (importDialog != null && importDialog.isShowing()) {
-            importDialog.dismiss();
-        }
-
-        importDialog = new AlertDialog.Builder(this)
-                .setTitle(R.string.local_update_import)
-                .setView(R.layout.progress_dialog)
-                .setCancelable(false)
-                .create();
-
-        importDialog.show();
+        mViewModel.onLocalImportStarted();
     }
 
     @Override
     public void onImportCompleted(Update update) {
-        if (importDialog != null) {
-            importDialog.dismiss();
-            importDialog = null;
+        mViewModel.onLocalImportCompleted(update);
+        if (update != null) {
+            selectLocalUpdate();
+        } else {
+            notifyControllerStateChanged();
         }
-
-        if (update == null) {
-            new AlertDialog.Builder(this)
-                    .setTitle(R.string.local_update_import)
-                    .setMessage(R.string.local_update_import_failure)
-                    .setPositiveButton(android.R.string.ok, null)
-                    .show();
-            return;
-        }
-
-        selectLocalUpdate();
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.local_update_import_success_title)
-                .setMessage(getString(
-                        R.string.local_update_import_success_message,
-                        StringUtil.formatBuildDate(this, update.getTimestamp())))
-                .setPositiveButton(android.R.string.ok, null)
-                .show();
     }
 
     private final ServiceConnection mConnection = new ServiceConnection() {

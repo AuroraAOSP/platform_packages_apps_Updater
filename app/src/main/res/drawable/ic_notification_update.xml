@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Google LLC
+     SPDX-FileCopyrightText: The uwuAOSP Project
+     SPDX-License-Identifier: Apache-2.0
+     Material Symbols Outlined: mobile_arrow_down, FILL 0, wght 400, GRAD 0, opsz 24.
+     Source: google/material-design-icons/symbols/web/mobile_arrow_down/materialsymbolsoutlined/mobile_arrow_down_24px.svg
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M280,-40q-33,0 -56.5,-23.5T200,-120v-720q0,-33 23.5,-56.5T280,-920h400q33,0 56.5,23.5T760,-840v124q18,7 29,22t11,34v80q0,19 -11,34t-29,22v404q0,33 -23.5,56.5T680,-40H280ZM280,-120h400v-720H280v720ZM280,-120v-720 720ZM480,-320 640,-480 584,-536 520,-474v-166h-80v166l-64,-62 -56,56 160,160Z" />
+    </group>
+</vector>

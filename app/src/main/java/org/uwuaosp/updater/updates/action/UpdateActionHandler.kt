@@ -165,11 +165,7 @@ class UpdateActionHandler(
                 )
             }
 
-            UpdateActionType.DELETE -> showConfirmDialog(
-                title = activity.getString(R.string.confirm_delete_dialog_title),
-                message = activity.getString(R.string.confirm_delete_dialog_message),
-                onConfirm = { updaterController.deleteUpdate(downloadId) },
-            )
+            UpdateActionType.DELETE -> updaterController.deleteUpdate(downloadId)
 
             UpdateActionType.EXPORT -> exportUpdate(update)
 

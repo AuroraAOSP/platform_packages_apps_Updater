@@ -13,6 +13,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -22,8 +23,11 @@ import androidx.compose.material.icons.outlined.FileOpen
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -31,6 +35,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.android.settingslib.spa.framework.compose.LocalNavController
@@ -66,8 +71,15 @@ abstract class UpdatesScaffoldActivity : ComponentActivity() {
             }
             CompositionLocalProvider(LocalNavController provides navController) {
                 SettingsTheme {
+                    val snackbarHostState = remember { SnackbarHostState() }
+                    LaunchedEffect(snackbarHostState) {
+                        viewModel.snackbarMessages.collect { message ->
+                            snackbarHostState.showSnackbar(message)
+                        }
+                    }
                     val uiState by viewModel.uiState.collectAsState()
                     UpdatesScaffoldContent(
+                        snackbarHostState = snackbarHostState,
                         uiState = uiState,
                         updaterController = activeUpdaterController,
                         controllerStateVersion = controllerStateVersion,
@@ -99,6 +111,10 @@ abstract class UpdatesScaffoldActivity : ComponentActivity() {
         notifyControllerStateChanged()
     }
 
+    protected fun showSnackbar(message: String) {
+        viewModel.showSnackbar(message)
+    }
+
     open fun onRefreshClick() {}
     open fun onLocalUpdateClick() {}
     open fun exportUpdate(update: Update) {}
@@ -106,6 +122,7 @@ abstract class UpdatesScaffoldActivity : ComponentActivity() {
 
 @Composable
 private fun UpdatesScaffoldContent(
+    snackbarHostState: SnackbarHostState,
     uiState: UpdatesViewModel.UiState,
     updaterController: UpdaterController?,
     controllerStateVersion: Int,
@@ -123,7 +140,11 @@ private fun UpdatesScaffoldContent(
     SettingsScaffold(
         title = stringResource(R.string.display_name),
         actions = {
-            IconButton(onClick = onLocalUpdateClick) {
+            IconButton(
+                onClick = onLocalUpdateClick,
+                enabled = uiState.localImportState != LocalImportState.IMPORTING &&
+                    updaterController?.isBusy != true,
+            ) {
                 Icon(Icons.Outlined.FileOpen, stringResource(R.string.local_update_import))
             }
             IconButton(onClick = onPreferencesClick) {
@@ -131,22 +152,30 @@ private fun UpdatesScaffoldContent(
             }
         },
     ) { paddingValues ->
-        Column(
-            Modifier.fillMaxSize().padding(paddingValues)
-                .verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
-        ) {
-            UpdateStatusCard(
-                model = uiState.updatesCheckModel,
-                updates = uiState.updates,
-                updaterController = updaterController,
-                controllerStateVersion = controllerStateVersion,
-                selectedUpdateId = selectedUpdateId,
-                onSelectUpdate = onSelectUpdate,
-                showDialog = { actionDialogState.value = it },
-                onControllerStateChanged = onControllerStateChanged,
-                onRefreshClick = onRefreshClick,
+        Box(Modifier.fillMaxSize().padding(paddingValues)) {
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                    .padding(horizontal = 16.dp),
+            ) {
+                UpdateStatusCard(
+                    model = uiState.updatesCheckModel,
+                    updates = uiState.updates,
+                    updaterController = updaterController,
+                    controllerStateVersion = controllerStateVersion,
+                    selectedUpdateId = selectedUpdateId,
+                    onSelectUpdate = onSelectUpdate,
+                    showDialog = { actionDialogState.value = it },
+                    onControllerStateChanged = onControllerStateChanged,
+                    onRefreshClick = onRefreshClick,
+                    localImportState = uiState.localImportState,
+                    onLocalUpdateClick = onLocalUpdateClick,
+                )
+                DeviceInfoFooter(modifier = Modifier.padding(top = 16.dp))
+            }
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier.align(Alignment.BottomCenter).padding(16.dp),
             )
-            DeviceInfoFooter(modifier = Modifier.padding(top = 16.dp))
         }
     }
 }

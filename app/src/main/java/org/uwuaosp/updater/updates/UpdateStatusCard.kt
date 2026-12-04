@@ -7,25 +7,27 @@ package org.uwuaosp.updater.updates
 
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.PlaylistAddCheck
 import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.PlaylistAddCheck
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -44,6 +46,7 @@ import org.uwuaosp.compose.widget.ui.StatusCardDefaults
 import org.uwuaosp.updater.R
 import org.uwuaosp.updater.UpdaterApplication
 import org.uwuaosp.updater.UpdatesScaffoldActivity
+import org.uwuaosp.updater.LocalImportState
 import org.uwuaosp.updater.controller.UpdaterController
 import org.uwuaosp.updater.data.Update
 import org.uwuaosp.updater.data.OfficialRelease
@@ -63,6 +66,7 @@ import com.android.settingslib.widget.theme.R as ThemeR
 import com.google.android.material.R as MaterialR
 
 /** Adapts the existing controller and action handler; the SDK only renders supplied content. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun UpdateStatusCard(
     model: UpdatesCheckModel,
@@ -74,6 +78,8 @@ internal fun UpdateStatusCard(
     showDialog: (AlertDialogState) -> Unit,
     onControllerStateChanged: () -> Unit,
     onRefreshClick: () -> Unit,
+    localImportState: LocalImportState,
+    onLocalUpdateClick: () -> Unit,
 ) {
     val context = LocalContext.current
     val activity = context as UpdatesScaffoldActivity
@@ -120,7 +126,10 @@ internal fun UpdateStatusCard(
         onControllerStateChanged()
     }
     val check = rememberUpdatesCheckUiState(model.state).displayedState
-    val showCheckStatus = localUpdate == null && active == null &&
+    val importing = localImportState == LocalImportState.IMPORTING
+    val importFailed = localImportState == LocalImportState.FAILED
+    val showingImport = localImportState != LocalImportState.IDLE
+    val showCheckStatus = !showingImport && localUpdate == null && active == null &&
         operation?.isDownloadPaused != true
     val checking = showCheckStatus && check == UpdatesCheckState.Checking
     val checkFailed = showCheckStatus &&
@@ -129,8 +138,12 @@ internal fun UpdateStatusCard(
     val officialRelease = model.officialRelease
     val websiteNewer = officialRelease?.relation == OfficialRelease.Relation.NEWER
     val titleRes = when {
+        importing -> R.string.status_importing_title
+        importFailed -> R.string.status_import_failed_title
         checking -> R.string.checking_for_updates
         checkFailed -> R.string.status_check_error_title
+        phase == UpdateOperationPhase.FINALIZING -> R.string.finalizing_package
+        phase == UpdateOperationPhase.INSTALLATION_SUSPENDED -> R.string.installation_suspended_notification
         installing -> R.string.status_installing_title
         phase == UpdateOperationPhase.WAITING_FOR_REBOOT -> R.string.status_reboot_title
         phase == UpdateOperationPhase.VERIFICATION_FAILED -> R.string.status_package_error_title
@@ -146,12 +159,12 @@ internal fun UpdateStatusCard(
         officialRelease?.relation == OfficialRelease.Relation.CURRENT -> R.string.status_current_title
         else -> R.string.status_not_checked_title
     }
-    val failed = checkFailed || phase in setOf(
+    val failed = importFailed || (!showingImport && (checkFailed || phase in setOf(
         UpdateOperationPhase.VERIFICATION_FAILED, UpdateOperationPhase.INSTALLATION_FAILED,
         UpdateOperationPhase.DOWNLOAD_ERROR,
-    )
-    val ready = phase == UpdateOperationPhase.VERIFIED && !checking && !checkFailed
-    val loading = checking || installing
+    )))
+    val ready = !showingImport && phase == UpdateOperationPhase.VERIFIED && !checking && !checkFailed
+    val loading = importing || checking || (!showingImport && installing)
     val iconRes = when {
         failed -> R.drawable.status_update_error
         phase == UpdateOperationPhase.WAITING_FOR_REBOOT -> R.drawable.status_update_reboot
@@ -167,6 +180,8 @@ internal fun UpdateStatusCard(
             )
     }
     val actionLabel = when {
+        importing -> stringResource(R.string.status_importing_action)
+        importFailed -> stringResource(R.string.status_import_retry_action)
         checking -> stringResource(R.string.checking_for_updates)
         checkFailed -> stringResource(R.string.status_retry_action)
         installing && primary?.enabled != true -> stringResource(R.string.status_installing_action)
@@ -189,6 +204,8 @@ internal fun UpdateStatusCard(
         )
     }
     val summary = when {
+        importing -> null
+        importFailed -> stringResource(R.string.status_import_failed_summary)
         checking -> null
         checkFailed -> stringResource(
             if (check == UpdatesCheckState.NoInternet) R.string.check_your_internet_connection
@@ -214,7 +231,9 @@ internal fun UpdateStatusCard(
     }
     val progressState = item?.progress
     val progressContent: (@Composable () -> Unit)? =
-        if (!checking && !checkFailed && progressState != null) {
+        if (importing) {
+            { LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth()) }
+        } else if (!showingImport && !checking && !checkFailed && progressState != null) {
             {
                 when (val progress = progressState) {
                     is ProgressState.Determinate -> {
@@ -237,8 +256,8 @@ internal fun UpdateStatusCard(
                                 phase == UpdateOperationPhase.INSTALLATION_SUSPENDED,
                         )
                     }
-                    ProgressState.Indeterminate -> LinearProgressIndicator(
-                        Modifier.fillMaxWidth(),
+                    ProgressState.Indeterminate -> LinearWavyProgressIndicator(
+                        modifier = Modifier.fillMaxWidth(),
                     )
                     null -> Unit
                 }
@@ -270,33 +289,44 @@ internal fun UpdateStatusCard(
     SettingsStatusCard(
         title = stringResource(titleRes),
         icon = if (ready) rememberVectorPainter(Icons.AutoMirrored.Outlined.PlaylistAddCheck)
+        else if (importFailed) rememberVectorPainter(Icons.Outlined.ErrorOutline)
         else painterResource(iconRes),
         summary = summary,
         level = level,
         colors = colors,
         loading = loading,
-        iconKey = if (checking || checkFailed) check else Pair(update?.downloadId, phase),
+        iconKey = when {
+            showingImport -> localImportState
+            checking || checkFailed -> check
+            else -> Pair(update?.downloadId, phase)
+        },
         iconSize = if (failed) 40.dp else 48.dp,
-        iconContentScale = if (ready) ContentScale.Fit else ContentScale.Inside,
+        iconContentScale = if (ready || importFailed) ContentScale.Fit else ContentScale.Inside,
         animateIcon = !ready,
         action = StatusCardAction(
             label = actionLabel,
-            enabled = !checking && if (checkFailed || primary == null) {
+            enabled = !importing && !checking && if (importFailed) {
+                updaterController?.isBusy != true
+            } else if (checkFailed || primary == null) {
                 model.canCheckForUpdates
             } else primary.enabled,
             onClick = {
-                if (checkFailed || primary == null) onRefreshClick() else perform(primary)
+                if (importFailed) onLocalUpdateClick()
+                else if (checkFailed || primary == null) onRefreshClick() else perform(primary)
             },
         ),
-        leadingAction = if (cancelAction != null && !checking && !checkFailed) {
+        leadingAction = (cancelAction ?: item?.actions?.overflow?.firstOrNull {
+            ready && it.type == UpdateActionType.DELETE && primary?.type != UpdateActionType.DELETE
+        })?.takeIf { !showingImport && !checking && !checkFailed }?.let { leading ->
             val dark = isSystemInDarkTheme()
             StatusCardIconAction(
                 icon = Icons.Outlined.Delete,
-                contentDescription = stringResource(
-                    if (cancelAction.type == UpdateActionType.CANCEL_DOWNLOAD) {
-                        R.string.status_cancel_download_action
-                    } else R.string.status_cancel_install_action,
-                ),
+                contentDescription = when (leading.type) {
+                    UpdateActionType.CANCEL_DOWNLOAD -> stringResource(R.string.status_cancel_download_action)
+                    UpdateActionType.CANCEL_INSTALL -> stringResource(R.string.status_cancel_install_action)
+                    else -> leading.type.title(context)
+                },
+                enabled = leading.enabled,
                 containerColor = if (dark) {
                     colorResource(MaterialR.color.m3_ref_palette_red80).copy(alpha = 0.12f)
                 } else colorResource(MaterialR.color.m3_ref_palette_red95),
@@ -304,14 +334,14 @@ internal fun UpdateStatusCard(
                     if (dark) MaterialR.color.m3_ref_palette_red80
                     else MaterialR.color.m3_ref_palette_red40,
                 ),
-                onClick = { perform(cancelAction) },
+                onClick = { perform(leading) },
             )
-        } else null,
+        },
         progressContent = progressContent,
     )
-    // Keep existing destructive/export/secondary actions, without retaining the old homepage.
+    // Paused cancellation and ready-package deletion live inside the status card.
     Row {
-        if (!checking && !checkFailed) {
+        if (!showingImport && !checking && !checkFailed) {
             item?.actions?.secondary?.takeUnless {
                 it.type == UpdateActionType.CANCEL_DOWNLOAD || it.type == UpdateActionType.CANCEL_INSTALL
             }?.let { secondary ->
