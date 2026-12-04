@@ -6,14 +6,6 @@
 package org.uwuaosp.updater.updates
 
 import android.text.format.Formatter
-import androidx.compose.foundation.layout.Box
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.PlaylistAddCheck
@@ -73,8 +65,6 @@ internal fun UpdateStatusCard(
     updates: List<Update>,
     updaterController: UpdaterController?,
     controllerStateVersion: Int,
-    selectedUpdateId: String?,
-    onSelectUpdate: (String) -> Unit,
     showDialog: (AlertDialogState) -> Unit,
     onControllerStateChanged: () -> Unit,
     onRefreshClick: () -> Unit,
@@ -101,12 +91,9 @@ internal fun UpdateStatusCard(
         operation.isInstalling || operation.isDownloading || operation.isVerifying ||
             operation.phase == UpdateOperationPhase.WAITING_FOR_REBOOT
     }
-    val update = active ?: candidates.firstOrNull { it.downloadId == selectedUpdateId }
-        ?: candidates.firstOrNull {
-            UpdateOperationState.from(updaterController!!, it).isDownloadPaused
-        }
-        ?: candidates.firstOrNull()
-    val otherUpdates = candidates.filter { it.downloadId != update?.downloadId }
+    val update = active ?: candidates.firstOrNull {
+        UpdateOperationState.from(updaterController!!, it).isDownloadPaused
+    } ?: candidates.firstOrNull()
     val operation = update?.let { UpdateOperationState.from(updaterController!!, it) }
     val item = update?.let {
         UpdateItemStateMapper(context, updaterController!!, streamEnabled).map(it, networkState)
@@ -347,33 +334,6 @@ internal fun UpdateStatusCard(
             }?.let { secondary ->
                 TextButton(onClick = { perform(secondary) }, enabled = secondary.enabled) {
                     Text(secondary.type.title(context))
-                }
-            }
-        }
-        var expanded by remember { mutableStateOf(false) }
-        if (otherUpdates.isNotEmpty() || item?.actions?.overflow?.isNotEmpty() == true) {
-            Box {
-                IconButton(onClick = { expanded = true }) {
-                    Icon(Icons.Outlined.MoreVert, stringResource(R.string.status_more_actions))
-                }
-                DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                    item?.actions?.overflow?.forEach { action ->
-                        DropdownMenuItem(
-                            text = { Text(action.type.title(context)) },
-                            enabled = action.enabled,
-                            onClick = { expanded = false; perform(action) },
-                        )
-                    }
-                    otherUpdates.forEach { candidate ->
-                        DropdownMenuItem(
-                            text = { Text(candidate.name.ifBlank { candidate.version }) },
-                            enabled = active == null,
-                            onClick = {
-                                onSelectUpdate(candidate.downloadId)
-                                expanded = false
-                            },
-                        )
-                    }
                 }
             }
         }

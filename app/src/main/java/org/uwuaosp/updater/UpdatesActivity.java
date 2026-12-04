@@ -131,11 +131,7 @@ public class UpdatesActivity extends UpdatesScaffoldActivity implements UpdateIm
     @Override
     public void onImportCompleted(Update update) {
         mViewModel.onLocalImportCompleted(update);
-        if (update != null) {
-            selectLocalUpdate();
-        } else {
-            notifyControllerStateChanged();
-        }
+        notifyControllerStateChanged();
     }
 
     private final ServiceConnection mConnection = new ServiceConnection() {
