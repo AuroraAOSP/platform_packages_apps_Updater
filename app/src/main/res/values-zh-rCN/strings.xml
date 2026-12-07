@@ -75,6 +75,11 @@
     <string name="build_date">编译日期</string>
     <string name="security_update">安全更新</string>
     <string name="show_changelog">近期更新</string>
+    <string name="changelog_title">更新日志</string>
+    <string name="changelog_missing">此版本暂无更新日志。</string>
+    <string name="changelog_error">无法加载更新日志。</string>
+    <string name="changelog_cached">正在显示上次保存的更新日志。</string>
+    <string name="changelog_view_source">在网站上查看</string>
     <string name="report_issues">报告问题</string>
     <string name="header_review_updates">查看更新和近期变更</string>
     <string name="found_bug">发现问题？请使用我们的漏洞报告指南进行报告：</string>

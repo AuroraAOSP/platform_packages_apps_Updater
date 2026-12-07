@@ -46,6 +46,7 @@ import org.uwuaosp.updater.controller.UpdaterController
 import org.uwuaosp.updater.data.Update
 import org.uwuaosp.updater.deviceinfo.DeviceInfoFooter
 import org.uwuaosp.updater.preferences.PreferencesActivity
+import org.uwuaosp.updater.ui.ChangelogPreference
 import org.uwuaosp.updater.updates.UpdateStatusCard
 import org.uwuaosp.updater.updates.action.AlertDialogState
 import org.uwuaosp.updater.updates.action.UpdateActionDialog
@@ -159,6 +160,7 @@ private fun UpdatesScaffoldContent(
                     onLocalUpdateClick = onLocalUpdateClick,
                 )
                 DeviceInfoFooter(modifier = Modifier.padding(top = 16.dp))
+                ChangelogPreference(modifier = Modifier.padding(top = 24.dp, bottom = 16.dp))
             }
             SnackbarHost(
                 hostState = snackbarHostState,

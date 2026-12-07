@@ -118,6 +118,11 @@
     <string name="build_date">Build date</string>
     <string name="security_update">Security update</string>
     <string name="show_changelog">Recent changes</string>
+    <string name="changelog_title">Changelog</string>
+    <string name="changelog_missing">No changelog is available for this version.</string>
+    <string name="changelog_error">Couldn’t load the changelog.</string>
+    <string name="changelog_cached">Showing the last saved changelog.</string>
+    <string name="changelog_view_source">View on website</string>
     <string name="report_issues">Report issues</string>
     <string name="report_issue_url" translatable="false">https://wiki.lineageos.org/how-to/bugreport/</string>
     <string name="header_review_updates">Review updates and recent changes on</string>
