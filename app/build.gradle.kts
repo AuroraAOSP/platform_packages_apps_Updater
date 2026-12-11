@@ -27,7 +27,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.uwuaosp.updater"
+        applicationId = "org.evolution.updater"
         minSdk = 34
         targetSdk = 34
         versionCode = 1
@@ -82,7 +82,7 @@ android {
             }
         }
     }
-    namespace = "org.uwuaosp.updater"
+    namespace = "org.evolution.updater"
 }
 
 room {
@@ -94,6 +94,7 @@ dependencies {
 
     debugImplementation(files("../system_libs/SettingsLib.jar", "../system_libs/SpaLib.jar"))
     debugImplementation(libs.androidx.compose.ui.tooling)
+    debugImplementation(libs.lottie.compose)
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material.icons.extended)
@@ -110,6 +111,8 @@ dependencies {
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.okhttp)
+    implementation(files("libs/com/atlassian/commonmark/commonmark/0.13.0/commonmark-0.13.0.jar"))
+    implementation(files("libs/io/noties/markwon/core/4.6.2/core-4.6.2.aar"))
 
     annotationProcessor(libs.androidx.room.compiler)
 }

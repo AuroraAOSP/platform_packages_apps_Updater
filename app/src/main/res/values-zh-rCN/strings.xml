@@ -35,7 +35,7 @@
         ]]></string>
     <string name="dialog_scratch_mounted_title">无法在使用OverlayFS挂载的情况下安装更新</string>
     <string name="reboot">重新启动</string>
-    <string name="menu_preferences">系统更新首选项</string>
+    <string name="menu_preferences">偏好设置</string>
     <string name="preferences_summary">同步、下载和安装</string>
     <string name="check_for_updates">检查更新</string>
     <string name="checking_for_updates">正在检查更新</string>
@@ -57,7 +57,7 @@
     <string name="menu_stream_updates_summary">下载过程中自动安装更新。禁用此功能可保存更新包以供导出。</string>
     <string name="menu_delete_update">删除</string>
     <string name="menu_export_update">导出更新</string>
-    <string name="menu_view_downloads">查看 <xliff:g id="brand_name" example="uwuAOSP">%1$s</xliff:g> 的下载</string>
+    <string name="menu_view_downloads">查看 <xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g> 的下载</string>
     <string name="menu_metered_network_warning">按流量计费网络警告</string>
     <string name="menu_metered_network_warning_summary">使用移动数据下载前请发出警告</string>
     <string name="menu_ab_perf_mode">更新进程优先</string>
@@ -80,13 +80,13 @@
     <string name="found_bug">发现问题？请使用我们的漏洞报告指南进行报告：</string>
     <string name="updates_zero_state_title">暂无可用更新</string>
     <string name="updates_zero_state_description">此设备的新版本将在可用时在此处显示。</string>
-    <string name="list_build_version">uwuAOSP <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
-    <string name="list_build_version_date">uwuAOSP <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
+    <string name="list_build_version">AuroraAOSP <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
+    <string name="list_build_version_date">AuroraAOSP <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
     <string name="list_update_size">更新大小：<xliff:g id="size" example="1.34 GB">%1$s</xliff:g></string>
     <string name="list_security_update">安全更新：<xliff:g id="date" example="Jan 2026">%1$s</xliff:g></string>
     <string name="list_major_android_upgrade">重大 Android 升级</string>
     <string name="list_full_install">完整安装：可安全地覆盖安装到任何先前的版本</string>
-    <string name="list_major_upgrade_recovery_install"><xliff:g id="brand_name" example="uwuAOSP">%1$s</xliff:g>的主要版本更新必须手动安装。请参考您的设备指南以继续。</string>
+    <string name="list_major_upgrade_recovery_install"><xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g>的主要版本更新必须手动安装。请参考您的设备指南以继续。</string>
     <string name="list_downgrade_blocked">此构建比已安装的系统版本更旧，无法应用。</string>
     <string name="list_download_progress_newer">已下载 <xliff:g id="filesize_without_unit" example="12.2">%1$s</xliff:g>，共 <xliff:g id="filesize_without_unit" example="310 MB">%2$s</xliff:g></string>
     <string name="list_download_progress_eta_newer">已下载 <xliff:g id="filesize_without_unit" example="12.2">%1$s</xliff:g>，共 <xliff:g id="filesize_without_unit" example="310 MB">%2$s</xliff:g> (<xliff:g id="eta" example="3 minutes left">%3$s</xliff:g>)</string>
@@ -129,48 +129,7 @@
     <string name="local_update_import_summary">选择要安装的更新文件</string>
     <string name="local_update_import_progress">正在导入本地更新\u2026</string>
     <string name="local_update_import_success_title">已导入更新</string>
-    <string name="local_update_import_success_snackbar">已导入更新: %1$s</string>
     <string name="local_update_import_success_message">构建日期：<xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\n点击已导入的更新以查看可用操作。</string>
     <string name="local_update_import_failure">导入本地更新失败</string>
     <string name="local_update_name">本地更新</string>
-    <!-- Status card -->
-    <string name="status_importing_title">正在导入更新包</string>
-    <string name="status_importing_action">正在导入</string>
-    <string name="status_import_failed_title">更新包导入失败</string>
-    <string name="status_import_failed_summary">无法导入所选更新包，请重新选择该文件或其他更新包。</string>
-    <string name="status_import_retry_action">重新选择更新包</string>
-    <string name="status_not_checked_title">检查系统更新</string>
-    <string name="status_website_newer_title">有新的 uwuAOSP 版本</string>
-    <string name="status_website_newer_summary">uwuAOSP %1$s 已发布，请联系您的设备维护者获取更新。</string>
-    <string name="status_website_older_title">您的版本领先于最新发布版本</string>
-    <string name="status_website_older_summary">官网最新版本：uwuAOSP %1$s</string>
-    <string name="status_current_title">您的设备已是最新版本</string>
-    <string name="status_available_title">有可用的系统更新</string>
-    <string name="status_check_error_title">暂时无法检查更新</string>
-    <string name="status_connection_error">无法连接服务器</string>
-    <string name="status_ready_title">更新已准备就绪</string>
-    <string name="status_installing_title">正在安装更新</string>
-    <string name="status_reboot_title">重启以完成更新</string>
-    <string name="status_package_error_title">更新包不可用</string>
-    <string name="status_package_error_summary">请重新下载更新包</string>
-    <string name="status_blocked_title">无法安装此更新</string>
-    <string name="status_check_action">检查更新</string>
-    <string name="status_retry_action">重试</string>
-    <string name="status_download_action">下载更新</string>
-    <string name="status_pause_download_action">暂停下载</string>
-    <string name="status_resume_download_action">继续下载</string>
-    <string name="status_install_action">安装更新</string>
-    <string name="status_install_local_action">安装本地更新</string>
-    <string name="status_installing_action">正在安装</string>
-    <string name="status_pause_install_action">暂停安装</string>
-    <string name="status_resume_install_action">继续安装</string>
-    <string name="status_cancel_download_action">取消下载</string>
-    <string name="status_cancel_install_action">取消安装</string>
-    <string name="status_downloading_title">正在下载更新</string>
-    <string name="status_download_speed">%1$s · %2$s/秒</string>
-    <string name="status_more_actions">更多更新操作</string>
-    <!-- Device information: accessibility labels, not visible row titles. -->
-    <string name="device_info_name">设备</string>
-    <string name="device_info_version">系统版本</string>
-    <string name="device_info_maintainer">维护者</string>
 </resources>

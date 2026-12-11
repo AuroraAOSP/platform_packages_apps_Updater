@@ -12,20 +12,17 @@
 
     <!-- Directory where the update files will be downloaded and stored.
          WARNING: The application can and will delete any unknown file. -->
-    <string name="download_path" translatable="false">/data/uwuaosp_updates/</string>
+    <string name="download_path" translatable="false">/data/aurora_updates/</string>
 
     <!-- Directory where the downloads will be exported to.
          The path is relative to the root of the external storage.-->
-    <string name="export_path" translatable="false">uwuAOSP updates/</string>
+    <string name="export_path" translatable="false">AuroraAOSP updates/</string>
 
     <!--
         Optional placeholders replaced at runtime:
           {device} - Device name
-          {type} - Build type
-          {incr} - Incremental version
     -->
-    <string name="updater_server_url" translatable="false"></string>
-    <string name="official_release_url" translatable="false">https://api.uwuaosp.uwuniverse.org/v1/releases/latest</string>
+    <string name="updater_server_url" translatable="false">https://raw.githubusercontent.com/Evolution-X/OTA/cnb/builds/{device}.json</string>
 
     <string name="verification_failed_notification">Verification failed</string>
     <string name="verifying_download_notification">Verifying update</string>
@@ -64,8 +61,32 @@
 
     <string name="reboot">Reboot</string>
 
-    <string name="menu_preferences">System update preferences</string>
+    <string name="menu_preferences">Preferences</string>
     <string name="preferences_summary">Sync, download and install</string>
+
+    <!-- System update screen -->
+    <string name="system_up_to_date_title">Your system is up to date</string>
+    <string name="update_available_title">System update available</string>
+    <string name="checking_for_update_title">Checking for update…</string>
+    <string name="preparing_update_title">Preparing system update…</string>
+    <string name="downloading_update_title">System update downloading…</string>
+    <string name="installing_update_title">Installing system update…</string>
+    <string name="verifying_update_title">Verifying system update…</string>
+    <string name="update_paused_title">System update paused</string>
+    <string name="action_download_install">Download and install</string>
+    <string name="downloading_installing_caption">Downloading and installing update</string>
+    <string name="metered_warning_footnote">Downloading updates over a mobile network or metered Wi-Fi may cause additional charges.</string>
+    <string name="changelog_loading">Loading recent changes…</string>
+    <string name="changelog_failed">Recent changes are temporarily unavailable.</string>
+    <string name="changelog_empty">No changelog was provided for this build.</string>
+    <string name="changelog_view_all">View all changes</string>
+    <string name="updates_check_failed_title">Couldn\'t check for update</string>
+    <string name="check_for_update">Check for update</string>
+    <string name="header_last_check">Last successful check for update:</string>
+    <string name="header_android_version_full">Android version: <xliff:g id="version" example="16">%1$s</xliff:g></string>
+    <string name="header_security_update_full">Android security update: <xliff:g id="date" example="5 July 2026">%1$s</xliff:g></string>
+    <string name="action_back">Back</string>
+    <string name="menu_more_options">More options</string>
 
     <!-- Update check -->
     <string name="check_for_updates">Check for updates</string>
@@ -92,8 +113,8 @@
     <string name="menu_stream_updates_summary">Install updates while downloading. Disable to save update packages for export.</string>
     <string name="menu_delete_update">Delete</string>
     <string name="menu_export_update">Export update</string>
-    <string name="menu_changelog_url" translatable="false">https://download.lineageos.org/<xliff:g id="device_name">%1$s</xliff:g>/changes</string>
-    <string name="menu_view_downloads">View on <xliff:g id="brand_name" example="uwuAOSP">%1$s</xliff:g> Downloads</string>
+    <string name="menu_changelog_url" translatable="false">https://raw.githubusercontent.com/Evolution-X/OTA/cnb/changelogs/<xliff:g id="device_name">%1$s</xliff:g>.txt</string>
+    <string name="menu_view_downloads">View on <xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g> Downloads</string>
     <string name="menu_metered_network_warning">Metered network warning</string>
     <string name="menu_metered_network_warning_summary">Warn before downloading over mobile data</string>
     <string name="menu_ab_perf_mode">Prioritize update process</string>
@@ -113,27 +134,26 @@
     <string name="header_android_version">Android <xliff:g id="version" example="16">%1$s</xliff:g></string>
 
     <!-- Banner -->
-    <string name="brand_name" translatable="false">uwuAOSP</string>
-    <string name="header_build_version" translatable="false">uwuAOSP <xliff:g id="version" example="23.2">%1$s</xliff:g></string>
+    <string name="brand_name" translatable="false">AuroraAOSP</string>
+    <string name="header_build_version" translatable="false">AuroraAOSP <xliff:g id="version" example="23.2">%1$s</xliff:g></string>
     <string name="build_date">Build date</string>
     <string name="security_update">Security update</string>
-    <string name="show_changelog">Recent changes</string>
     <string name="report_issues">Report issues</string>
-    <string name="report_issue_url" translatable="false">https://wiki.lineageos.org/how-to/bugreport/</string>
+    <string name="report_issue_url" translatable="false">https://wiki.evolution-x.org/reporting-a-bug</string>
     <string name="header_review_updates">Review updates and recent changes on</string>
-    <string name="header_download_url" translatable="false">download.lineageos.org</string>
+    <string name="header_download_url" translatable="false">evolution-x.org</string>
     <string name="found_bug">Found a bug? Report it with our bug report guide:</string>
 
     <string name="updates_zero_state_title">No updates available</string>
     <string name="updates_zero_state_description">New builds for this device will appear here when available.</string>
 
-    <string name="list_build_version">uwuAOSP <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
-    <string name="list_build_version_date">uwuAOSP <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
+    <string name="list_build_version">AuroraAOSP <xliff:g id="version" example="14.1">%1$s</xliff:g></string>
+    <string name="list_build_version_date">AuroraAOSP <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
     <string name="list_update_size">Update size: <xliff:g id="size" example="1.34 GB">%1$s</xliff:g></string>
     <string name="list_security_update">Security update: <xliff:g id="date" example="Jan 2026">%1$s</xliff:g></string>
     <string name="list_major_android_upgrade">Major Android upgrade</string>
     <string name="list_full_install">Full install: Safe to install over any previous build</string>
-    <string name="list_major_upgrade_recovery_install">Major <xliff:g id="brand_name" example="uwuAOSP">%1$s</xliff:g> version upgrades must be installed manually. Refer to your device\'s guide to continue.</string>
+    <string name="list_major_upgrade_recovery_install">Major <xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g> version upgrades must be installed manually. Refer to your device\'s guide to continue.</string>
     <string name="list_downgrade_blocked">This build is older than the installed system and cannot be applied.</string>
     <string name="list_download_progress_newer"><xliff:g id="filesize_without_unit" example="12.2">%1$s</xliff:g> of <xliff:g id="filesize_without_unit" example="310 MB">%2$s</xliff:g></string>
     <string name="list_download_progress_eta_newer"><xliff:g id="filesize_without_unit" example="12.2">%1$s</xliff:g> of <xliff:g id="filesize_without_unit" example="310 MB">%2$s</xliff:g> (<xliff:g id="eta" example="3 minutes left">%3$s</xliff:g>)</string>
@@ -175,7 +195,7 @@
 
     <string name="blocked_update_dialog_title">Update blocked</string>
     <string name="blocked_update_dialog_message">This update cannot be installed using the updater app.  Please read <xliff:g id="info_url">%1$s</xliff:g> for more information.</string>
-    <string name="blocked_update_info_url" translatable="false">https://wiki.lineageos.org/devices/<xliff:g id="device_name">%1$s</xliff:g>/upgrade/</string>
+    <string name="blocked_update_info_url" translatable="false">https://evolution-x.org/devices/<xliff:g id="device_name">%1$s</xliff:g></string>
 
     <string name="blocked_update_dialog_title_downgrade">Downgrade blocked</string>
     <string name="blocked_update_dialog_message_downgrade">This update is older than the current system and cannot be installed.</string>
@@ -185,56 +205,11 @@
     <string name="ongoing_channel_title">Ongoing downloads</string>
     <string name="update_failed_channel_title">Update failed</string>
 
-    <!-- Brand/version/date formatting only; the date is localized by the caller. -->
-    <string name="notification_build_version_date" translatable="false">%1$s - %2$s</string>
-
     <string name="local_update_import">Install local update</string>
     <string name="local_update_import_summary">Select update file to install</string>
     <string name="local_update_import_progress">Importing local update\u2026</string>
     <string name="local_update_import_success_title">Update imported</string>
-    <string name="local_update_import_success_snackbar">Update imported: %1$s</string>
     <string name="local_update_import_success_message">Build date: <xliff:g id="build_date" example="Apr 27">%1$s</xliff:g>\n\nTap the imported update to view available actions.</string>
     <string name="local_update_import_failure">Failed to import local update</string>
     <string name="local_update_name">Local update</string>
-    <!-- Status card -->
-    <string name="status_importing_title">Importing update package</string>
-    <string name="status_importing_action">Importing</string>
-    <string name="status_import_failed_title">Unable to import update package</string>
-    <string name="status_import_failed_summary">The selected update package could not be imported. Please select it again or choose another package.</string>
-    <string name="status_import_retry_action">Select update package again</string>
-    <string name="status_not_checked_title">Check for system updates</string>
-    <string name="status_website_newer_title">A new uwuAOSP version is available</string>
-    <string name="status_website_newer_summary">uwuAOSP %1$s is available. Contact your device maintainer for an update.</string>
-    <string name="status_website_older_title">Your version is ahead of the latest release</string>
-    <string name="status_website_older_summary">Latest website release: uwuAOSP %1$s</string>
-    <string name="status_current_title">Your device is up to date</string>
-    <string name="status_available_title">A system update is available</string>
-    <string name="status_check_error_title">Unable to check for updates</string>
-    <string name="status_connection_error">Unable to connect to the server</string>
-    <string name="status_ready_title">Update ready to install</string>
-    <string name="status_installing_title">Installing update</string>
-    <string name="status_reboot_title">Restart to finish updating</string>
-    <string name="status_package_error_title">Update package unavailable</string>
-    <string name="status_package_error_summary">Download the update package again</string>
-    <string name="status_blocked_title">Unable to install this update</string>
-    <string name="status_version" translatable="false">uwuAOSP %1$s</string>
-    <string name="status_check_action">Check for updates</string>
-    <string name="status_retry_action">Retry</string>
-    <string name="status_download_action">Download update</string>
-    <string name="status_pause_download_action">Pause download</string>
-    <string name="status_resume_download_action">Resume download</string>
-    <string name="status_install_action">Install update</string>
-    <string name="status_install_local_action">Install local update</string>
-    <string name="status_installing_action">Installing</string>
-    <string name="status_pause_install_action">Pause installation</string>
-    <string name="status_resume_install_action">Resume installation</string>
-    <string name="status_cancel_download_action">Cancel download</string>
-    <string name="status_cancel_install_action">Cancel installation</string>
-    <string name="status_downloading_title">Downloading update</string>
-    <string name="status_download_speed">%1$s · %2$s/s</string>
-    <string name="status_more_actions">More update actions</string>
-    <!-- Device information: accessibility labels, not visible row titles. -->
-    <string name="device_info_name">Device</string>
-    <string name="device_info_version">System version</string>
-    <string name="device_info_maintainer">Maintainer</string>
 </resources>

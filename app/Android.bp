@@ -18,10 +18,10 @@ android_app {
 
     platform_apis: true,
     privileged: true,
-    privapp_allowlist: "org.uwuaosp.updater.xml",
+    init_rc: ["init.uwu-updater.rc"],
+    privapp_allowlist: "org.evolution.updater.xml",
     certificate: "platform",
     system_ext_specific: true,
-    init_rc: ["init.uwu-updater.rc"],
 
     overrides: [
         "SystemUpdater",
@@ -40,7 +40,6 @@ android_app {
     ],
 
     static_libs: [
-        "uwuComposeSettingsLib",
         // DO NOT EDIT THIS SECTION MANUALLY
         "androidx.activity_activity-compose",
         "androidx.compose.animation_animation",
@@ -80,6 +79,7 @@ android_app {
         "androidx.sqlite_sqlite-framework",
         "androidx.work_work-runtime-ktx",
         "Updater_com.squareup.okhttp3_okhttp",
+        "Updater_io.noties.markwon_core",
         "kotlin-stdlib",
         "kotlinx_serialization_json",
     ],
@@ -91,14 +91,14 @@ android_app {
     },
 
     required: [
-        "default-permissions_org.uwuaosp.updater"
+        "default-permissions_org.evolution.updater"
     ],
 }
 
 prebuilt_etc {
-    name: "default-permissions_org.uwuaosp.updater",
+    name: "default-permissions_org.evolution.updater",
     system_ext_specific: true,
     sub_dir: "default-permissions",
-    src: "default-permissions_org.uwuaosp.updater.xml",
+    src: "default-permissions_org.evolution.updater.xml",
     filename_from_src: true,
 }
