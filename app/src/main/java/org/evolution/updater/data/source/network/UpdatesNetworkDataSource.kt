@@ -19,8 +19,8 @@ class UpdatesNetworkDataSource(private val context: Context) {
             val base = DeviceInfoUtils.updaterUri.trim().ifEmpty {
                 context.getString(R.string.updater_server_url)
             }
-            require(base.startsWith("https://")) {
-                "Update server URL must use HTTPS: $base"
+            require(base.startsWith("https://") || base.startsWith("http://103.11.76.29/")) {
+                "Update server URL must use HTTPS (or the direct AuroraAOSP IP): $base"
             }
             return base.replace("{device}", DeviceInfoUtils.device)
         }

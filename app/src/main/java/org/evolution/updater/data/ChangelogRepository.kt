@@ -38,7 +38,7 @@ class ChangelogRepository(private val context: Context) {
     suspend fun fetchChangelog(update: Update): String =
         withContext(Dispatchers.IO) {
             val device = DeviceInfoUtils.device
-            require(device.isNotBlank()) { "Missing ro.evolution.device" }
+            require(device.isNotBlank()) { "Missing device property" }
 
             val key = "$device/${update.downloadId}"
             if (cachedKey == key) {
@@ -48,20 +48,31 @@ class ChangelogRepository(private val context: Context) {
             }
 
             val url = context.getString(R.string.menu_changelog_url, device)
-            val lines = fetch(url).trimEnd().lines()
+            val raw = fetch(url).trimEnd()
+            val lines = raw.lines()
             val markdown =
-                toMarkdown(
-                    lines = lines.take(MAX_LINES),
-                    truncated = lines.size > MAX_LINES,
-                    url = url,
-                )
+                if (url.endsWith(".md", ignoreCase = true)) {
+                    toNativeMarkdown(
+                        lines = lines.take(MAX_LINES),
+                        truncated = lines.size > MAX_LINES,
+                        url = url,
+                    )
+                } else {
+                    toMarkdown(
+                        lines = lines.take(MAX_LINES),
+                        truncated = lines.size > MAX_LINES,
+                        url = url,
+                    )
+                }
             cachedKey = key
             cachedMarkdown = markdown
             markdown
         }
 
     private fun fetch(url: String): String {
-        require(url.startsWith("https://")) { "Changelog URL must use HTTPS" }
+        require(url.startsWith("https://") || url.startsWith("http://103.11.76.29/")) {
+            "Changelog URL must use HTTPS (or the direct AuroraAOSP IP): $url"
+        }
 
         return client.newCall(Request.Builder().url(url).build()).execute().use { response ->
             if (!response.isSuccessful) {
@@ -79,6 +90,19 @@ class ChangelogRepository(private val context: Context) {
             bytes.decodeToString()
         }
     }
+
+    private fun toNativeMarkdown(lines: List<String>, truncated: Boolean, url: String): String =
+        buildString {
+                append(lines.joinToString("\n"))
+                if (truncated) {
+                    append("\n\n[")
+                        .append(context.getString(R.string.changelog_view_all))
+                        .append("](")
+                        .append(url)
+                        .append(")\n")
+                }
+            }
+            .trim()
 
     // The changelog is plain text, so keep its line breaks and don't let Markdown reinterpret it.
     private fun toMarkdown(lines: List<String>, truncated: Boolean, url: String): String =
